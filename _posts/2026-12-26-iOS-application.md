@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "iOS 앱 만들기
+title: "iOS 앱 만들기"
 date: 2026-12-26
 ---
 
