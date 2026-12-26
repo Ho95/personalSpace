@@ -35,6 +35,7 @@ AppStore에서 Xcode를 설치해주자.<br/>
 트레이너의 출력을 조절하는 ERG 설정과 트레이너에서 쏴주는 데이터를 표시하는 것. (마지막에 심박계에서 심박수 받아오기까지)<br/>
 통신은 블루투스로. 피트니스 장치들이 사용하는 표준화된 프로토콜이 있다.<br/>
 > FTMS (Fitness Machine Service)는 Bluetooth SIG에서 제정한 실내 피트니스 장비용 표준 BLE(Bluetooth Low Energy) 프로토콜
+
 구조는 OPCODE + Data이고 코드를 작성하면서 보니까 2byte  단위이다. 그리고 데이터 부분이 리틀엔디안으로 작성되어야함.<br/>
 UI도 간단하게 2가지 화면뿐이다. 설정하는 화면과 센서 값 모니터링 화면.<br/>
 
