@@ -34,7 +34,7 @@ AppStore에서 Xcode를 설치해주자.<br/>
 정말 간단한 앱, 기능이 2개뿐이다.<br/>
 트레이너의 출력을 조절하는 ERG 설정과 트레이너에서 쏴주는 데이터를 표시하는 것. (마지막에 심박계에서 심박수 받아오기까지)<br/>
 통신은 블루투스로. 피트니스 장치들이 사용하는 표준화된 프로토콜이 있다.<br/>
->FTMS (Fitness Machine Service)는 Bluetooth SIG에서 제정한 실내 피트니스 장비용 표준 BLE(Bluetooth Low Energy) 프로토콜
+**FTMS (Fitness Machine Service)는 Bluetooth SIG에서 제정한 실내 피트니스 장비용 표준 BLE(Bluetooth Low Energy) 프로토콜**<br/>
 구조는 OPCODE + Data이고 코드를 작성하면서 보니까 2byte  단위이다. 그리고 데이터 부분이 리틀엔디안으로 작성되어야함.<br/>
 UI도 간단하게 2가지 화면뿐이다. 설정하는 화면과 센서 값 모니터링 화면.<br/>
 
@@ -50,7 +50,7 @@ ContentView가 메인 화면을 담당하는 파일이고 App.swift 파일이 �
 리액트의 컴포넌트처럼 뷰에서 다른 뷰를 보여줄 수 있고, 뷰에서 사용하던 값들을 하위 뷰로 넘겨줄 수 있다.<br/>
 그리고 리액트의 state처럼 @state 어노테이션을 변수 앞에 붙힘으로 값이 변할때마다 뷰도 갱신된다.<br/>
 "var body: some view{}"로 선언된 부분이 있는데, 리액트 컴포넌트의 return()과 동급.<br/>
-![pic]({{ site.baseurl }}/assets/images/261226/7.png)<br/><br/>
+![pic]({{ site.baseurl }}/assets/images/261225/7.png)<br/><br/>
 변수는 var로 선언하고 상수는 let이다. JS에서는 둘다 변수였지만 swift는 다르니 잘 기억해두자.<br/>
 ZStack이나 Tabview는 안드로이드의 LinearLayout같은 레이아웃 종류이다.<br/>
 그중 탭뷰는 여러 뷰를 담고 화면을 스와이프함으로 전환할 수 있는 레이아웃. 이번에 이걸 사용했다.<br/>
@@ -133,7 +133,7 @@ OPCODE + Data의 형식인데, 리틀엔디안의 형식으로 보내야 함으�
 # extension (제일 핵심, 제일 중요)
 작성한 ConnectBT를 보면 파싱 함수를 호출하는 부분이 없다. 그럼 어디서 하느냐..!<br/>
 extension 키워드를 통해 따로 정의하여 호출했다. 제미나이가 그렇게 했다...(코드는 ConnectBT.swift에 같이 작성됨)<br/>
->Swift에서 extension은 이미 선언되어 있는 클래스(또는 구조체)의 본문을 건드리지 않고, 기능(메서드, 프로토콜 채택 등)을 바깥에 따로 떼어내어 덧붙이는 문법입니다.
+**Swift에서 extension은 이미 선언되어 있는 클래스(또는 구조체)의 본문을 건드리지 않고, 기능(메서드, 프로토콜 채택 등)을 바깥에 따로 떼어내어 덧붙이는 문법입니다.**<br/>
 2개의 익스텐션을 작성했다.<br/>
 CBCentralManager는 이벤트를 관리하는 객체라고 했는데, CBCentralManagerDelegate는 iOS 기기의 이벤트를 관리하는 객체이다.<br/>
 CBPeripheralDelegate는 장치로부터 이벤트를 관리하는 객체라고 생각하자.<br/>
@@ -155,8 +155,8 @@ discoverCharacteristics(서비스)의 호출이 끝나면 두번째 콜백인 di
 이 콜백에서 내가 클래스 내부에 작성했던 파싱 함수들을 호출하여 데이터가 뷰에 출력되게 된다.<br/>
 
 # 동작확인
-![pic]({{ site.baseurl }}/assets/images/261225/22.png)<br/><br/>
-![pic]({{ site.baseurl }}/assets/images/261225/23.png)<br/><br/>
+![pic]({{ site.baseurl }}/assets/images/261225/22.jpg)<br/><br/>
+![pic]({{ site.baseurl }}/assets/images/261225/23.jpg)<br/><br/>
 첫번째 사진을 보면 ERG는 100W로 설정했고 3초 평균파워 99W, 케이던스 106이 표시되고 있는데,<br/>
 속도계에서 케이던스와 3초파워(1w는 오차..?) 또한 같은 값을 보여주고 있다.<br/>
 두번째 사진에서도 wahoo 티커핏 심박계를 이용하여 심박수가 들어오는 것을 확인!<br/>
